@@ -62,8 +62,8 @@
     @apply border-border outline-ring/70;
   }
 
-  html {
-    scroll-behavior: smooth;
+  section[tabindex="-1"]:focus {
+    outline: none;
   }
 
   body {
@@ -76,10 +76,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {

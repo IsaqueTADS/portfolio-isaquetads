@@ -6,6 +6,7 @@ import { useRef } from "react"
 import { Download, Mail } from "lucide-react"
 
 import { links } from "@/data/links"
+import { REVEAL_EVENT } from "@/data/transitions"
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap"
 import { ActionLink } from "./action-link"
 import { TechTape } from "./tech-tape"
@@ -25,7 +26,7 @@ export function Hero() {
       const media = gsap.matchMedia()
 
       media.add(MOTION_OK, () => {
-        gsap
+        const intro = gsap
           .timeline({ defaults: { ease: "expo.out" } })
           .from(".hero-letter", {
             yPercent: 60,
@@ -75,9 +76,17 @@ export function Hero() {
           slide(x * -36)
         }
 
+        const handleReveal = (event: Event) => {
+          if ((event as CustomEvent<string>).detail === "inicio")
+            intro.restart()
+        }
+
         window.addEventListener("pointermove", handlePointerMove)
-        return () =>
+        window.addEventListener(REVEAL_EVENT, handleReveal)
+        return () => {
           window.removeEventListener("pointermove", handlePointerMove)
+          window.removeEventListener(REVEAL_EVENT, handleReveal)
+        }
       })
     },
     { scope: root }

@@ -4,7 +4,7 @@ import { useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { showcase } from "@/data/showcase"
-import { ScrollTrigger, useGSAP } from "@/lib/gsap"
+import { MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap"
 import { cn } from "@/lib/utils"
 import { ProjectSlide } from "./project-slide"
 
@@ -36,6 +36,7 @@ export function ProjectsStage() {
     const distance = section.offsetHeight - window.innerHeight
     const top = section.getBoundingClientRect().top + window.scrollY
     window.scrollTo({
+      behavior: window.matchMedia(MOTION_OK).matches ? "smooth" : "instant",
       top: top + distance * ((index + 0.5) / showcase.length),
     })
   }
