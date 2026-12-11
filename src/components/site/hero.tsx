@@ -3,7 +3,7 @@
 import Image from "next/image"
 import dynamic from "next/dynamic"
 import { useRef } from "react"
-import { Download, Mail } from "lucide-react"
+import { ArrowDown, Download, Mail } from "lucide-react"
 
 import { links } from "@/data/links"
 import { REVEAL_EVENT } from "@/data/transitions"
@@ -146,7 +146,11 @@ export function Hero() {
           web e mobile com TypeScript, React e Node.js.
         </p>
         <div className="hero-fade flex flex-wrap gap-3">
-          <ActionLink href={links.email}>
+          <ActionLink href="#sobre">
+            <ArrowDown />
+            Saiba mais sobre mim
+          </ActionLink>
+          <ActionLink href={links.email} variant="outline">
             <Mail />
             Enviar email
           </ActionLink>

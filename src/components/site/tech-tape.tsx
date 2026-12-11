@@ -17,7 +17,7 @@ export function TechTape() {
   return (
     <div
       aria-hidden
-      className="absolute -inset-x-8 bottom-[27svh] -rotate-3 overflow-hidden bg-paper py-2 text-ink shadow-2xl sm:bottom-[max(17svh,9.5rem)]"
+      className="absolute -inset-x-8 bottom-[max(30svh,16rem)] -rotate-3 overflow-hidden bg-paper py-2 text-ink shadow-2xl sm:bottom-[max(17svh,9.5rem)]"
     >
       <div className="tape-track flex w-max gap-8 font-display text-2xl font-extrabold whitespace-nowrap uppercase sm:text-3xl">
         {repeated.map((tech, index) => (
