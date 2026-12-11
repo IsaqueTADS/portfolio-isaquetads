@@ -1,29 +1,30 @@
-import { Geist, Geist_Mono, Inter } from "next/font/google"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
+import { Big_Shoulders, Schibsted_Grotesk } from "next/font/google"
 
+import { cn } from "@/lib/utils"
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
+const display = Big_Shoulders({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-condensed",
+  adjustFontFallback: false,
 })
 
+const body = Schibsted_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-body",
+})
+
+const description =
+  "Portfólio de Isaque Rodrigues, desenvolvedor Full Stack especializado em TypeScript, React e Node.js."
+
 export const metadata: Metadata = {
-  title: {
-    template: "%s | Isaque Rodrigues",
-    default: "Isaque Rodrigues | Fullstack Developer",
-  },
-  description:
-    "Portfólio de Isaque Rodrigues — Desenvolvedor Full Stack especializado em TypeScript, React e Node.js.",
+  title: "Isaque Rodrigues | Desenvolvedor Full Stack",
+  description,
   metadataBase: new URL("https://portfolio.isaque.dev.br"),
   openGraph: {
-    title: "Isaque Rodrigues | Fullstack Developer",
-    description:
-      "Desenvolvedor Full Stack especializado em TypeScript, React e Node.js.",
+    title: "Isaque Rodrigues | Desenvolvedor Full Stack",
+    description,
     locale: "pt_BR",
     type: "website",
   },
@@ -43,20 +44,18 @@ export const metadata: Metadata = {
   },
 }
 
+export const viewport: Viewport = {
+  themeColor: "#2a36c9",
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
   return (
-    <html
-      lang="pt-BR"
-      suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", inter.variable)}
-    >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+    <html lang="pt-BR" className={cn(display.variable, body.variable)}>
+      <body>{children}</body>
     </html>
   )
 }
