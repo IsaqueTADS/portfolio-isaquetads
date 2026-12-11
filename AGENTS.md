@@ -22,28 +22,28 @@ pnpm typecheck # TypeScript
 - **Cores**: usar tokens do tema (`text-background`, `bg-foreground`, etc.) - nunca hard-coded
 - **Button**: sempre usar shadcn `@/components/ui/button`, nunca `<button>` nativo
 - **Imagens**: sempre usar `<Image>` do Next.js
-- **Componentes**: um por arquivo, separar em `_components` para páginas
+- **Componentes**: um por arquivo
 - **Comentários**: nunca escrever
 - **Verificação**: use lint + typecheck, não `pnpm dev`
 
 ## Estrutura
 
 ```
-src/app/               # Rotas Next.js (App Router)
-├── (portfolio)/       # Route group
-│   ├── _components/   # Componentes locais
-│   ├── about/
-│   ├── projects/
-│   └── ...
-src/components/ui/    # shadcn/ui
-src/lib/utils.ts      # cn(), utilitários
-src/components/       # Componentes globais
+src/app/               # Página única (App Router): layout.tsx, page.tsx, globals.css
+src/components/site/   # Cenas do site (hero, projetos, sobre, jornada, contato)
+src/components/ui/     # shadcn/ui
+src/data/              # Conteúdo (projetos em showcase.ts)
+src/lib/               # cn(), registro do GSAP, utilitários
 ```
+
+Cada projeto novo em `showcase.ts` precisa de uma cor em `[data-world="<id>"]` no `globals.css`.
 
 ## Info adicional
 
 - **Idioma**: pt-BR (definido em `src/app/layout.tsx`)
-- **Fontes**: Inter, Geist, Manrope (via `next/font/google`)
+- **Fontes**: Big Shoulders (títulos) e Schibsted Grotesk (texto), via `next/font/google`
+- **Animação**: GSAP (ScrollTrigger, SplitText) e three.js com React Three Fiber
+- **Movimento reduzido**: toda animação nova deve respeitar `prefers-reduced-motion`
 - **Stack**: Next.js 16, React 19, TypeScript
 - **Testes**: não configurado
 
