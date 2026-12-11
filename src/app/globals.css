@@ -27,9 +27,6 @@
   --background: var(--night);
   --foreground: var(--paper);
   --world: #2a36c9;
-  --key-face: #f7f6f9;
-  --key-dark: #1d1930;
-  --key-accent: #ffb52e;
 }
 
 [data-world="maria"] {

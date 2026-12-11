@@ -5,29 +5,15 @@ import { useEffect, useMemo, useRef } from "react"
 import type { Group } from "three"
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js"
 
-import { keyPlacements } from "@/data/keys"
-import { Keycap } from "./keycap"
+import { techTiles } from "@/data/tech-tiles"
+import { TechTile } from "./tech-tile"
 
-function readColor(name: string) {
-  return getComputedStyle(document.documentElement)
-    .getPropertyValue(name)
-    .trim()
-}
-
-export function KeyScene({ isStill }: { isStill: boolean }) {
+export function TechScene({ isStill }: { isStill: boolean }) {
   const group = useRef<Group>(null)
   const pointer = useRef({ x: 0, y: 0 })
   const viewport = useThree((state) => state.viewport)
   const geometry = useMemo(
-    () => new RoundedBoxGeometry(1, 1, 0.62, 5, 0.16),
-    []
-  )
-  const colors = useMemo(
-    () => ({
-      face: readColor("--key-face"),
-      dark: readColor("--key-dark"),
-      accent: readColor("--key-accent"),
-    }),
+    () => new RoundedBoxGeometry(1, 1, 0.46, 5, 0.18),
     []
   )
 
@@ -50,31 +36,31 @@ export function KeyScene({ isStill }: { isStill: boolean }) {
     rotation.y += (pointer.current.x * 0.25 - rotation.y) * ease
     rotation.x += (pointer.current.y * 0.18 - rotation.x) * ease
     const lift = (window.scrollY / window.innerHeight) * viewport.height * 0.5
-    position.y += (lift - position.y) * ease
+    position.y += (Math.min(lift, viewport.height) - position.y) * ease
   })
 
   const isNarrow = viewport.aspect < 1
-  const visible = keyPlacements.filter((key) => !isNarrow || !key.isWideOnly)
+  const visible = techTiles.filter((tile) => !isNarrow || !tile.isWideOnly)
 
   return (
     <>
-      <ambientLight intensity={1.4} />
-      <directionalLight position={[3, 5, 6]} intensity={2.2} />
-      <pointLight position={[-6, -3, 3]} intensity={40} color={colors.accent} />
+      <ambientLight intensity={1.9} />
+      <directionalLight position={[3, 5, 6]} intensity={1.5} />
+      <directionalLight position={[-6, -2, 2]} intensity={0.6} />
       <group ref={group}>
-        {visible.map((key, index) => (
-          <Keycap
-            key={key.label}
+        {visible.map((tile, index) => (
+          <TechTile
+            key={tile.name}
             geometry={geometry}
-            label={key.label}
-            color={colors[key.tone]}
-            ink={key.tone === "dark" ? colors.face : colors.dark}
+            path={tile.path}
+            tile={tile.tile}
+            mark={tile.mark}
             position={[
-              key.x * viewport.width * (isNarrow ? 0.95 : 1),
-              key.y * viewport.height,
-              key.z,
+              tile.x * viewport.width * (isNarrow ? 0.95 : 1),
+              tile.y * viewport.height,
+              tile.z,
             ]}
-            size={key.size * (isNarrow ? 0.48 : 1)}
+            size={tile.size * (isNarrow ? 0.52 : 1)}
             phase={index * 1.7}
             isStill={isStill}
           />

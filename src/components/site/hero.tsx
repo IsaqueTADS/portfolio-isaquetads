@@ -10,8 +10,8 @@ import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap"
 import { ActionLink } from "./action-link"
 import { TechTape } from "./tech-tape"
 
-const KeyField = dynamic(
-  () => import("./key-field").then((module) => module.KeyField),
+const TechField = dynamic(
+  () => import("./tech-field").then((module) => module.TechField),
   { ssr: false }
 )
 
@@ -129,7 +129,7 @@ export function Hero() {
 
       <TechTape />
 
-      <KeyField />
+      <TechField />
 
       <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-4 bg-linear-to-t from-ink/85 to-transparent px-4 pt-16 pb-6 sm:flex-row sm:items-end sm:justify-between sm:px-8">
         <p className="hero-fade max-w-sm text-base leading-relaxed text-balance sm:text-lg">

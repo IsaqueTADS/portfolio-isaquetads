@@ -3,9 +3,9 @@
 import { Canvas } from "@react-three/fiber"
 import { useEffect, useRef, useState } from "react"
 
-import { KeyScene } from "./key-scene"
+import { TechScene } from "./tech-scene"
 
-export function KeyField() {
+export function TechField() {
   const container = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(true)
   const [isReducedMotion] = useState(
@@ -29,12 +29,13 @@ export function KeyField() {
       className="pointer-events-none absolute inset-0"
     >
       <Canvas
+        flat
         dpr={[1, 1.75]}
         camera={{ position: [0, 0, 10], fov: 35 }}
         frameloop={isReducedMotion ? "demand" : loop}
         style={{ pointerEvents: "none" }}
       >
-        <KeyScene isStill={isReducedMotion} />
+        <TechScene isStill={isReducedMotion} />
       </Canvas>
     </div>
   )
