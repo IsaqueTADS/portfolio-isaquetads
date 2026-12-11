@@ -58,10 +58,10 @@ export function Contact() {
 
       <div className="relative -mt-[9vw] flex min-h-[30svh] flex-1 items-end justify-center">
         <Image
-          src="/isaque-img-transparente.png"
-          alt="Isaque Rodrigues de camisa azul-marinho"
-          width={1004}
-          height={1004}
+          src="/isaque-contato.webp"
+          alt="Isaque Rodrigues de terno preto e óculos"
+          width={850}
+          height={850}
           sizes="(max-width: 640px) 90vw, 520px"
           className="contact-photo h-auto w-[min(90vw,44svh)] drop-shadow-2xl"
         />
